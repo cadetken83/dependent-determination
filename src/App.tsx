@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AppSelector } from './AppSelector';
 import { DependentDeterminationWizard } from './screens/dependent/DependentDeterminationWizard';
 import { IndependenceCheckWizard } from './screens/independence/IndependenceCheckWizard';
-import { SupportCalculatorPlaceholder } from './screens/SupportCalculatorPlaceholder';
+import { SupportCalculatorWizard } from './screens/support/SupportCalculatorWizard';
 import type { Flow } from './types';
 
 interface AppState {
@@ -27,7 +27,5 @@ export function App() {
   if (state.flow === 'independence') {
     return <IndependenceCheckWizard taxYear={state.taxYear} onBack={onBack} />;
   }
-  return (
-    <SupportCalculatorPlaceholder taxYear={state.taxYear} onBack={onBack} />
-  );
+  return <SupportCalculatorWizard taxYear={state.taxYear} onBack={onBack} />;
 }

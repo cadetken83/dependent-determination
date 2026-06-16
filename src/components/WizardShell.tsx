@@ -7,8 +7,10 @@ interface WizardShellProps {
 export function WizardShell({ title, subtitle, children }: WizardShellProps) {
   return (
     <div className="wizard-shell">
-      <h2>{title}</h2>
-      {subtitle && <p className="subtitle">{subtitle}</p>}
+      <div className="wizard-shell-header">
+        <h2>{title}</h2>
+        {subtitle && <span className="wizard-tax-year">{subtitle}</span>}
+      </div>
       {children}
     </div>
   );

@@ -7,7 +7,7 @@ interface Props {
 
 export function SupportCalculatorPlaceholder({ taxYear, onBack }: Props) {
   return (
-    <WizardShell title="Who provided support?" subtitle={`Tax year ${taxYear}`}>
+    <WizardShell title="Who provided support?" subtitle={`Tax Year ${taxYear}`}>
       <p>Support Calculator — coming in a later slice.</p>
       <button onClick={onBack}>← Back</button>
     </WizardShell>

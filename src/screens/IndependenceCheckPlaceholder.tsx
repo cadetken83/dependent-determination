@@ -7,7 +7,7 @@ interface Props {
 
 export function IndependenceCheckPlaceholder({ taxYear, onBack }: Props) {
   return (
-    <WizardShell title="Can someone claim me?" subtitle={`Tax year ${taxYear}`}>
+    <WizardShell title="Can someone claim me?" subtitle={`Tax Year ${taxYear}`}>
       <p>Independence Check — coming in a later slice.</p>
       <button onClick={onBack}>← Back</button>
     </WizardShell>

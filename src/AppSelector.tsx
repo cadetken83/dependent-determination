@@ -39,7 +39,7 @@ export function AppSelector({ onSelect }: AppSelectorProps) {
         <button onClick={() => onSelect('independence', taxYear)}>
           {copy.flows.independence}
         </button>
-        <button disabled className="coming-soon">
+        <button onClick={() => onSelect('support', taxYear)}>
           {copy.flows.support}
         </button>
       </div>

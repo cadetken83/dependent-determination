@@ -23,6 +23,6 @@ export const copy = {
   flows: {
     dependent:   'Can I claim someone?',
     independence: 'Can someone claim me?',
-    support:     'Who provided support? (future)',
+    support:     'Who provided support?',
   },
 };

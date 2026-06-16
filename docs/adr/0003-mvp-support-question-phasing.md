@@ -1,5 +1,7 @@
 # MVP defers full IRS Worksheet 2 support calculator in favor of a simplified support question
 
+> **Superseded in part (Slice 4):** The standalone Support Calculator (entry point 3) shipped with full IRS Worksheet 2 category-by-category input in MVP, overriding the deferral below. Subject payer entries also track sources of self-support funds (earned income, savings, Social Security, scholarship). The inline support question within DD/IC flows (tiered affirmation + two-number entry) is unchanged and still governed by this ADR.
+
 The full Support Calculator vision — category-by-category structured input mirroring IRS Publication 501 Worksheet 2 (housing at fair market value, food, medical, education, transportation, etc.) — is deferred post-MVP. For MVP, the support question uses a two-tier approach:
 
 1. **Tiered affirmation** for clear cases: "I provide all of their support / I provide most of it / We share it / They support themselves." Handles the majority of users who know their situation without needing to enumerate categories.
