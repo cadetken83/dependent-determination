@@ -17,7 +17,59 @@ button {
 .intro {
   margin: 0.75rem 0 1rem;
   color: #333;
-  max-width: 560px;
+}
+
+.setup-section {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.85rem 1rem 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.setup-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #6b7280;
+  margin: 0 0 0.75rem;
+}
+
+.home-controls {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.home-controls .tax-year-selector {
+  margin: 0;
+}
+
+.confirm-prompt {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0.85rem 0 0;
+  line-height: 1.5;
+}
+
+.citizenship-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.tool-heading {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.tool-heading-desc {
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: #555;
 }
 
 .key-considerations {
@@ -38,7 +90,6 @@ button {
   border-left: 3px solid #ccc;
   padding: 0.5rem 0.75rem;
   margin: 1rem 0;
-  max-width: 560px;
 }
 
 .tax-year-selector {
@@ -57,8 +108,8 @@ button {
 }
 
 .flow-options button {
-  padding: 0.9rem 1.1rem;
-  font-size: 1rem;
+  padding: 0.75rem 1.1rem;
+  font-size: 0.9rem;
   font-weight: 600;
   text-align: left;
   border: none;
@@ -265,6 +316,23 @@ button {
   color: #111;
 }
 
+.home-link {
+  display: block;
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0;
+  margin-bottom: 0.75rem;
+}
+
+.home-link:hover {
+  color: #1a56db;
+}
+
 .form-field {
   display: flex;
   flex-direction: column;
@@ -323,6 +391,96 @@ button {
 
 /* Results */
 
+/* ---- Filing Status results layout ---- */
+
+.fs-result-block {
+  margin-bottom: 1.5rem;
+}
+
+.fs-result-block-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #666;
+  margin: 0 0 0.6rem;
+}
+
+.fs-result-intro {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.5;
+  margin: 0 0 0.75rem;
+}
+
+.result-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.result-status-card {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.result-status-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.result-status-name {
+  font-weight: 600;
+}
+
+.result-status-tag {
+  font-size: 0.8rem;
+  color: #166534;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.result-status-desc {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #444;
+}
+
+.result-mfj-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.result-ineligible-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.result-ineligible-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.result-ineligible-name {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.result-ineligible-reason {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ---- Legacy result-summary (used in existing screens) ---- */
+
 .result-summary {
   padding: 1rem 1.25rem;
   border-radius: 8px;
@@ -352,6 +510,29 @@ button {
 .result-advisory {
   background: #fffbeb;
   border: 1px solid #fcd34d;
+}
+
+.result-warn {
+  background: #fff7ed;
+  border: 1px solid #fb923c;
+}
+
+.result-ranked-intro {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+}
+
+.result-ranked-list {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.result-ranked-tag {
+  color: #555;
 }
 
 .determination-details {

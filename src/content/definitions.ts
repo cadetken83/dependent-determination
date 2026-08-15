@@ -46,7 +46,7 @@ export const definitions: Record<string, { term: string; body: string; children?
   },
   'married': {
     term: 'married',
-    body: 'A marriage of two individuals is recognized for federal tax purposes if the marriage is recognized by the state or territory of the United States in which the marriage is entered into, regardless of legal residence. Two individuals who enter into a relationship denominated as marriage under the laws of a foreign jurisdiction or an American Indian tribe are recognized as married for federal tax purposes if the relationship would be recognized as marriage under the laws of at least one state or territory of the United States, regardless of legal residence.',
+    body: 'A marriage of two individuals is recognized for federal tax purposes if the marriage is recognized by the state or territory of the United States in which the marriage was entered into, regardless of current legal residence. Two individuals who enter into a relationship denominated as marriage under the laws of a foreign jurisdiction or an American Indian tribe are recognized as married for federal tax purposes if the relationship would be recognized as marriage under the laws of at least one state or territory of the United States, regardless of legal residence.',
     children: ['considered-married'],
   },
   'considered-married': {
@@ -76,5 +76,21 @@ export const definitions: Record<string, { term: string; body: string; children?
   'written-declaration': {
     term: 'written declaration',
     body: 'The custodial parent must use either Form 8332 or a similar statement (containing the same information required by the form) to make the written declaration to release a claim to an exemption for a child to the noncustodial parent. The noncustodial parent must attach a copy of the form or statement to their tax return. The release can be for 1 year, for a number of specified years (for example, alternate years), or for all future years, as specified in the declaration. For a divorce decree or separation agreement that went into effect after 1984 and before 2009, the noncustodial parent may be able to attach certain pages from the decree or agreement instead of using Form 8332 or a similar statement (see IRS Publication 501 for details about this exception).',
+  },
+  'legally-separated': {
+    term: 'legally separated',
+    body: 'A person is legally separated for federal tax purposes only if a court has issued a final decree of divorce or a decree of separate maintenance. Simply living apart from your spouse — even for an extended period — does not constitute legal separation under federal tax law. Until such a court decree exists, you remain considered married regardless of your living arrangements.',
+  },
+  'considered-unmarried': {
+    term: 'considered unmarried',
+    body: 'A married person is treated as "considered unmarried" for Head of Household purposes if all five conditions are met during the tax year: (1) you file a separate return; (2) you paid more than half the cost of keeping up your home; (3) your spouse did not live in your home at any time during the last 6 months of the year; (4) your home was the main home of your child, stepchild, or foster child for more than half the year; and (5) you can claim the child as a dependent (or could have, had you not released that right to the noncustodial parent). All five conditions must be satisfied.',
+  },
+  'home-costs': {
+    term: 'cost of keeping up a home',
+    body: 'The costs of keeping up a home include: rent or mortgage payments (both principal and interest), real estate taxes, property insurance, repairs and upkeep, utilities (electricity, gas, water, garbage collection), food eaten in the home, and domestic help costs. They do NOT include clothing, education, medical treatment, vacations, life insurance, or transportation. If you own your home outright (no mortgage), the fair rental value of the home is used in place of rent or mortgage payments.',
+  },
+  'qualifying-surviving-spouse': {
+    term: 'qualifying surviving spouse (QSS)',
+    body: 'A filing status available for the two tax years following the year in which your spouse died. It uses the same tax rates and standard deduction as Married Filing Jointly. To qualify: (1) you filed (or could have filed) as Married Filing Jointly in the year your spouse died; (2) you did not remarry before the end of the current tax year; (3) a child, stepchild, or foster child qualifies as your dependent; and (4) you paid more than half the cost of keeping up your home, which was the child\'s main home for the entire year.',
   },
 };

@@ -1,1 +1,1 @@
-export type Flow = 'dependent' | 'independence' | 'support';
+export type Flow = 'dependent' | 'independence' | 'support' | 'filing-status' | 'filing-requirement';

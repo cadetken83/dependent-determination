@@ -1,4 +1,5 @@
 import { ExpandableNote } from './ExpandableNote';
+import { HomeLink } from './HomeLink';
 import { KeyTerms } from './KeyTerms';
 
 interface NoteConfig {
@@ -13,6 +14,7 @@ interface TermsConfig {
 
 interface Props {
   title: string;
+  badge?: string;
   subtitle?: string;
   hint?: string | string[];
   terms?: TermsConfig;
@@ -22,12 +24,20 @@ interface Props {
   children: React.ReactNode;
 }
 
-export function QuestionShell({ title, subtitle, hint, terms, notes, onBack, backLabel, children }: Props) {
+export function QuestionShell({ title, badge, subtitle, hint, terms, notes, onBack, backLabel, children }: Props) {
   const hints = hint === undefined ? [] : Array.isArray(hint) ? hint : [hint];
   const hasNotes = notes && notes.length > 0;
   return (
     <div className="wizard-shell">
-      <h2>{title}</h2>
+      <HomeLink />
+      {badge ? (
+        <div className="wizard-shell-header">
+          <h2>{title}</h2>
+          <span className="wizard-tax-year">{badge}</span>
+        </div>
+      ) : (
+        <h2>{title}</h2>
+      )}
       {subtitle && <p className="subtitle">{subtitle}</p>}
       {hints.map((h, i) => h ? <p key={i} className="hint">{h}</p> : null)}
       {children}

@@ -1,31 +1,64 @@
 import { useState } from 'react';
-import { AppSelector } from './AppSelector';
+import { StartScreen } from './screens/StartScreen';
+import { ToolIntroScreen } from './screens/ToolIntroScreen';
 import { DependentDeterminationWizard } from './screens/dependent/DependentDeterminationWizard';
+import { FilingRequirementWizard } from './screens/filing-requirement/FilingRequirementWizard';
+import { FilingStatusWizard } from './screens/filing-status/FilingStatusWizard';
 import { IndependenceCheckWizard } from './screens/independence/IndependenceCheckWizard';
 import { SupportCalculatorWizard } from './screens/support/SupportCalculatorWizard';
+import { NavigationProvider } from './context/NavigationContext';
+import { DEFAULT_TAX_YEAR } from './engine/taxYear';
 import type { Flow } from './types';
 
-interface AppState {
-  flow: Flow;
-  taxYear: number;
-}
+type AppScreen =
+  | { screen: 'start' }
+  | { screen: 'tool-intro'; flow: Flow; taxYear: number }
+  | { screen: 'tool'; flow: Flow; taxYear: number };
 
 export function App() {
-  const [state, setState] = useState<AppState | null>(null);
+  const [appScreen, setAppScreen] = useState<AppScreen>({ screen: 'start' });
+  const [startTaxYear, setStartTaxYear] = useState(DEFAULT_TAX_YEAR);
+  const [citizen, setCitizen] = useState(false);
+  const goHome = () => setAppScreen({ screen: 'start' });
 
-  if (!state) {
-    return (
-      <AppSelector onSelect={(flow, taxYear) => setState({ flow, taxYear })} />
-    );
-  }
+  return (
+    <NavigationProvider goHome={goHome}>
+      {renderScreen()}
+    </NavigationProvider>
+  );
 
-  const onBack = () => setState(null);
+  function renderScreen() {
+    if (appScreen.screen === 'start') {
+      return (
+        <StartScreen
+          taxYear={startTaxYear}
+          onTaxYearChange={setStartTaxYear}
+          citizen={citizen}
+          onCitizenChange={setCitizen}
+          onSelect={(flow, taxYear) => setAppScreen({ screen: 'tool-intro', flow, taxYear })}
+        />
+      );
+    }
 
-  if (state.flow === 'dependent') {
-    return <DependentDeterminationWizard taxYear={state.taxYear} onBack={onBack} />;
+    if (appScreen.screen === 'tool-intro') {
+      const { flow, taxYear } = appScreen;
+      return (
+        <ToolIntroScreen
+          flow={flow}
+          taxYear={taxYear}
+          onBegin={() => setAppScreen({ screen: 'tool', flow, taxYear })}
+          onBack={goHome}
+        />
+      );
+    }
+
+    const { flow, taxYear } = appScreen;
+    const onBack = () => setAppScreen({ screen: 'tool-intro', flow, taxYear });
+
+    if (flow === 'dependent') return <DependentDeterminationWizard taxYear={taxYear} onBack={onBack} />;
+    if (flow === 'independence') return <IndependenceCheckWizard taxYear={taxYear} onBack={onBack} />;
+    if (flow === 'filing-status') return <FilingStatusWizard taxYear={taxYear} onBack={onBack} />;
+    if (flow === 'filing-requirement') return <FilingRequirementWizard taxYear={taxYear} onBack={onBack} />;
+    return <SupportCalculatorWizard taxYear={taxYear} onBack={onBack} />;
   }
-  if (state.flow === 'independence') {
-    return <IndependenceCheckWizard taxYear={state.taxYear} onBack={onBack} />;
-  }
-  return <SupportCalculatorWizard taxYear={state.taxYear} onBack={onBack} />;
 }

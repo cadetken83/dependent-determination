@@ -1,5 +1,7 @@
+import { HomeLink } from './HomeLink';
+
 interface WizardShellProps {
-  title: string;
+  title?: string;
   subtitle?: string;
   children: React.ReactNode;
 }
@@ -7,10 +9,13 @@ interface WizardShellProps {
 export function WizardShell({ title, subtitle, children }: WizardShellProps) {
   return (
     <div className="wizard-shell">
-      <div className="wizard-shell-header">
-        <h2>{title}</h2>
-        {subtitle && <span className="wizard-tax-year">{subtitle}</span>}
-      </div>
+      <HomeLink />
+      {title && (
+        <div className="wizard-shell-header">
+          <h2>{title}</h2>
+          {subtitle && <span className="wizard-tax-year">{subtitle}</span>}
+        </div>
+      )}
       {children}
     </div>
   );
